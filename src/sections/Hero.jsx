@@ -38,7 +38,7 @@ export default function Hero({ replayToken }) {
             <span aria-hidden="true" className="hero-eyebrow-dot" />
             Full-stack development <span aria-hidden="true">/</span> React + Node.js
           </p>
-          <h1 aria-label={site.headline} style={{ animationDelay: "180ms" }} className="rise mt-5 max-w-[14ch] font-display text-[clamp(3rem,5.8vw,4.65rem)] font-semibold leading-[0.99] tracking-[-0.055em]">
+          <h1 aria-label={site.headline} style={{ animationDelay: "180ms" }} className="rise mt-5 max-w-[18ch] font-display text-[clamp(3rem,5.1vw,4rem)] font-semibold leading-[0.99] tracking-[-0.055em]">
             {site.headline}
           </h1>
           <p style={{ animationDelay: "300ms" }} className="rise mt-6 max-w-[46ch] text-base leading-relaxed text-muted sm:text-lg">{site.summary}</p>

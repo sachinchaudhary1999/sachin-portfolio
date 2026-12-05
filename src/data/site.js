@@ -6,7 +6,7 @@ export const site = {
   role: "Full-Stack Developer (MERN)",
   url: "https://sachin-portfolio-black.vercel.app",
   avatar,
-  headline: "I build full-stack products from React UI to Node.js APIs.",
+  headline: "I build products from UI to API.",
   summary:
     "MERN developer focused on booking, ordering, authentication, and admin workflows. I build responsive interfaces and the APIs that support them.",
   // Set `open` to false to hide the status pill.
