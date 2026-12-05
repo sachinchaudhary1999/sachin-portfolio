@@ -35,8 +35,7 @@ export default function Navbar({ onOpenPalette }) {
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5 font-semibold tracking-tight" aria-label={`${site.name}, home`}>
-          <img src={site.avatar} alt="" width="36" height="36" className="h-9 w-9 rounded-full border border-line object-cover" />
+        <Link to="/" className="font-display text-base font-semibold tracking-tight" aria-label={`${site.name}, home`}>
           <span>{site.name}</span>
         </Link>
 
