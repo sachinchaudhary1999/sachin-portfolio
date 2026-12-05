@@ -6,9 +6,9 @@ export const site = {
   role: "Full-Stack Developer (MERN)",
   url: "https://sachin-portfolio-black.vercel.app",
   avatar,
-  headline: "Building scalable applications with full-stack engineering and cloud technologies.",
+  headline: "I build full-stack products from React UI to Node.js APIs.",
   summary:
-    "Full-Stack Developer specializing in building scalable, secure, and high-performance web applications using React.js, Node.js, Express.js, and MongoDB. Experienced in designing RESTful APIs, JWT-based authentication, role-based access control, payment gateway integrations, real-time systems, and admin dashboards. Skilled in database optimization, Redis caching, Docker containerization, Kubernetes orchestration, and AWS cloud services. Experienced in application testing, load testing using k6, and performance monitoring with Prometheus and Grafana. Experienced in deploying, configuring, and managing production-grade applications on AWS, leveraging cloud infrastructure, scalable deployment architectures, containerization, and application monitoring to ensure reliability, performance, and availability.",
+    "MERN developer focused on booking, ordering, authentication, and admin workflows. I build responsive interfaces and the APIs that support them.",
   // Set `open` to false to hide the status pill.
   availability: { open: true, text: "Open to new opportunities" },
   // Add your public email to show a "Copy email" button and palette action.

@@ -23,6 +23,7 @@ export default function Showcase({ images, title, url }) {
           priority={index === 0}
           tall={img.tall}
           scroll
+          autoScroll
           onEnlarge={() => setOpen(true)}
         />
       </div>

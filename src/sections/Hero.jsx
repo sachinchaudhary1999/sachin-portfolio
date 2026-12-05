@@ -10,8 +10,9 @@ export default function Hero({ replayToken }) {
   const { pathname } = useLocation();
 
   return (
-    <section id="top" className="pb-16 pt-28 md:pb-24 md:pt-36" aria-label="Introduction">
-      <div className="container-page grid grid-cols-1 items-center gap-12 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:gap-14">
+    <section id="top" className="hero-scene relative isolate pb-16 pt-28 md:pb-24 md:pt-36" aria-label="Introduction">
+      <div aria-hidden="true" className="hero-grid" />
+      <div className="container-page relative grid grid-cols-1 items-center gap-12 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:gap-14">
         <div className="min-w-0">
           <div className="rise flex items-center gap-5">
             <img
@@ -19,8 +20,8 @@ export default function Hero({ replayToken }) {
               alt={`Portrait of ${site.name}`}
               width="480"
               height="480"
-              fetchPriority="high"
-              className="h-28 w-28 shrink-0 rounded-full border border-line bg-surface p-1 shadow-lg sm:h-40 sm:w-40"
+              fetchpriority="high"
+              className="hero-avatar h-28 w-28 shrink-0 rounded-full border border-line bg-surface p-1 shadow-lg sm:h-40 sm:w-40"
             />
             <div className="min-w-0">
               <p className="text-lg font-semibold tracking-tight">{site.name}</p>
@@ -33,16 +34,16 @@ export default function Hero({ replayToken }) {
             </div>
           </div>
 
-          <h1 aria-label={site.headline} className="mt-8 max-w-[22ch] text-[clamp(2rem,3.9vw,3.1rem)] leading-[1.1]">
-            {site.headline.split(" ").map((w, i) => (
-              <span key={i} aria-hidden="true" className="rise inline-block" style={{ animationDelay: `${120 + i * 55}ms` }}>
-                {w}&nbsp;
-              </span>
-            ))}
+          <p className="hero-eyebrow rise" style={{ animationDelay: "120ms" }}>
+            <span aria-hidden="true" className="hero-eyebrow-dot" />
+            Full-stack development <span aria-hidden="true">/</span> React + Node.js
+          </p>
+          <h1 aria-label={site.headline} style={{ animationDelay: "180ms" }} className="rise mt-5 max-w-[14ch] font-display text-[clamp(3rem,5.8vw,4.65rem)] font-semibold leading-[0.99] tracking-[-0.055em]">
+            {site.headline}
           </h1>
-          <p style={{ animationDelay: "700ms" }} className="rise mt-5 max-w-[52ch] text-lg text-muted">{site.summary}</p>
+          <p style={{ animationDelay: "300ms" }} className="rise mt-6 max-w-[46ch] text-base leading-relaxed text-muted sm:text-lg">{site.summary}</p>
 
-          <div style={{ animationDelay: "820ms" }} className="rise mt-8 flex flex-wrap items-center gap-3">
+          <div style={{ animationDelay: "400ms" }} className="rise mt-8 flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => goToSection(navigate, pathname, "projects")} className="btn btn-primary">
               View projects
             </button>
@@ -58,7 +59,7 @@ export default function Hero({ replayToken }) {
           </div>
         </div>
 
-        <div className="rise min-w-0" style={{ animationDelay: "400ms" }}>
+        <div className="hero-flow-shell rise min-w-0" style={{ animationDelay: "280ms" }}>
           <RequestFlow replayToken={replayToken} />
         </div>
       </div>

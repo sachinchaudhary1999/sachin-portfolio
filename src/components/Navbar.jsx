@@ -48,8 +48,8 @@ export default function Navbar({ onOpenPalette }) {
                   type="button"
                   onClick={() => go(item.id)}
                   aria-current={active === item.id ? "true" : undefined}
-                  className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
-                    active === item.id ? "bg-surface text-ink ring-1 ring-line" : "text-muted hover:text-ink"
+                  className={`nav-link relative rounded-md px-3 py-1.5 text-sm transition-colors after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300 ${
+                    active === item.id ? "bg-surface text-ink ring-1 ring-line after:scale-x-100" : "text-muted after:scale-x-0 hover:text-ink hover:after:scale-x-100"
                   }`}
                 >
                   {item.label}
@@ -101,7 +101,8 @@ export default function Navbar({ onOpenPalette }) {
                 <button
                   type="button"
                   onClick={() => go(item.id)}
-                  className="w-full border-b border-line/60 py-3 text-left text-base text-ink last:border-b-0"
+                  aria-current={active === item.id ? "true" : undefined}
+                  className={`w-full border-b border-line/60 py-3 text-left text-base last:border-b-0 ${active === item.id ? "font-medium text-accent" : "text-ink"}`}
                 >
                   {item.label}
                 </button>
