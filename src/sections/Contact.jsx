@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { FiCheck, FiCopy, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { FiCheck, FiCopy, FiDownload, FiGithub, FiLinkedin, FiMail, FiMessageCircle } from "react-icons/fi";
 import Section from "../components/Section";
 import { site } from "../data/site";
 
@@ -63,7 +63,13 @@ export default function Contact() {
     } catch { /* clipboard blocked */ }
   };
 
+  const whatsappNumber = site.whatsappNumber.replace(/\D/g, "");
+  const whatsappUrl = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(site.whatsappMessage)}`
+    : "";
+
   const links = [
+    ...(whatsappUrl ? [{ icon: FiMessageCircle, label: "Message me on WhatsApp", href: whatsappUrl }] : []),
     { icon: FiLinkedin, label: "LinkedIn", href: site.linkedin },
     { icon: FiGithub, label: "GitHub", href: site.github.url },
     { icon: FiDownload, label: "Résumé", href: site.resumeUrl },

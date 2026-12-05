@@ -13,6 +13,9 @@ export const site = {
   availability: { open: true, text: "Open to new opportunities" },
   // Add your public email to show a "Copy email" button and palette action.
   email: "sachinchaudhary9794@gmail.com",
+  // Add the international number with country code and digits only to show the WhatsApp contact action.
+  whatsappNumber: "919794142370",
+  whatsappMessage: "Hi Sachin, I found your portfolio and would like to discuss an opportunity.",
   resumeUrl:
     "https://drive.google.com/file/d/16gNyK4Q6_viF3iOquEuwbyy2cMwv1v4w/view?usp=sharing",
   github: { user: "sachinchaudhary1999", url: "https://github.com/sachinchaudhary1999" },
