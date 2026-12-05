@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { FiCheck, FiCopy, FiDownload, FiGithub, FiLinkedin, FiMail, FiMessageCircle } from "react-icons/fi";
+import { SiWhatsapp } from "react-icons/si";
 import Section from "../components/Section";
 import { site } from "../data/site";
 
@@ -64,12 +65,22 @@ export default function Contact() {
   };
 
   const whatsappNumber = site.whatsappNumber.replace(/\D/g, "");
-  const whatsappUrl = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(site.whatsappMessage)}`
-    : "";
+  const whatsappUrl = (message = site.whatsappMessage) =>
+    whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}` : "";
+  const prepareWhatsAppMessage = (event) => {
+    const values = Object.fromEntries(new FormData(form.current));
+    const message = [
+      site.whatsappMessage,
+      values.user_name && `Name: ${values.user_name.trim()}`,
+      values.user_email && `Email: ${values.user_email.trim()}`,
+      values.subject && `Subject: ${values.subject.trim()}`,
+      values.message && `Message: ${values.message.trim()}`,
+    ].filter(Boolean).join("\n\n");
+    event.currentTarget.href = whatsappUrl(message);
+  };
 
   const links = [
-    ...(whatsappUrl ? [{ icon: FiMessageCircle, label: "Message me on WhatsApp", href: whatsappUrl }] : []),
+    ...(whatsappNumber ? [{ icon: FiMessageCircle, label: "Message me on WhatsApp", href: whatsappUrl() }] : []),
     { icon: FiLinkedin, label: "LinkedIn", href: site.linkedin },
     { icon: FiGithub, label: "GitHub", href: site.github.url },
     { icon: FiDownload, label: "Résumé", href: site.resumeUrl },
@@ -134,6 +145,17 @@ export default function Contact() {
             <button type="submit" disabled={status.type === "sending"} className="btn btn-primary disabled:opacity-60">
               <FiMail aria-hidden="true" /> {status.type === "sending" ? "Sending…" : "Send message"}
             </button>
+            {whatsappNumber && (
+              <a
+                href={whatsappUrl()}
+                onClick={prepareWhatsAppMessage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost"
+              >
+                <SiWhatsapp aria-hidden="true" className="text-[#25D366]" /> WhatsApp
+              </a>
+            )}
             <p
               id="contact-status"
               role="status"
